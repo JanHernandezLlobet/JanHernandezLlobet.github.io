@@ -36,6 +36,11 @@ export interface UiCopy {
 }
 
 export const ui: Record<Locale, UiCopy> = {
+
+//--------------------------------------------------------//
+//                        ESPAÑOL                         //
+//--------------------------------------------------------//
+
   es: {
     nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', language: 'Idioma', theme: 'Cambiar tema día/noche' },
     buttons: { downloadCv: 'Descargar CV', contact: 'Contactar', viewProjects: 'Ver todos los proyectos', email: 'Escribir un correo', copyEmail: 'Copiar email', copied: 'Email copiado', copyFailed: 'No se pudo copiar. Selecciona el email para copiarlo.', code: 'Código (GitHub)', demo: 'Demo / artículo' },
@@ -72,10 +77,16 @@ export const ui: Record<Locale, UiCopy> = {
     ], closingEyebrow: 'Y siempre hay algo nuevo', closing: 'Entre rutas, proyectos y nuevos planes, cada afición me da una forma distinta de seguir aprendiendo.' },
     footer: { rights: 'Todos los derechos reservados.' },
   },
+
+//--------------------------------------------------------//
+//                       FRANCAIS                         //
+//--------------------------------------------------------//
+
   fr: {
+    //---------------------[ ACCUEIL ]---------------------//
     nav: { home: 'Accueil', projects: 'Projets', about: 'À propos', language: 'Langue', theme: 'Changer de thème clair/sombre' },
-    buttons: { downloadCv: 'Télécharger le CV', contact: 'Me contacter', viewProjects: 'Voir tous les projets', email: 'Envoyer un e-mail', copyEmail: 'Copier l’e-mail', copied: 'E-mail copié', copyFailed: 'Copie impossible. Sélectionnez l’adresse pour la copier.', code: 'Code (GitHub)', demo: 'Démo / article' },
-    hero: { eyebrow: 'À propos de moi', title: 'Bonjour, je suis Jan !', description: 'Cette page donne un aperçu de ce qui me passionne et de la façon dont j’aime occuper mon temps en dehors de mes projets.', hobbies: 'Découvrir mes loisirs', photoAlt: 'Espace réservé à une photo de Jan', photoHint: 'Ajoutez-la dans public/images/ pour remplacer cet espace' },
+    buttons: { downloadCv: 'Télécharger le CV', contact: 'Me contacter', viewProjects: 'Voir tous les projets', email: 'Envoyer un e-mail', copyEmail: 'Copier l’email', copied: 'Email copié', copyFailed: 'Copie impossible. Sélectionnez l’adresse pour la copier.', code: 'Code (GitHub)', demo: 'Démo / article' },
+    hero: { eyebrow: 'À propos de moi', title: 'Jan Hernandez Llobet', description: 'Bienvenu dans ma page personnelle. Je suis étudiant en master de mathématiques et informatique pour l’intelligence artificielle à l’université de Toulouse. Je suis à la recherche d’un stage de 6 mois pour pouvoir compléter mon année universitaire, dans le domaine du développement de l’IA.', hobbies: 'Découvrir mes loisirs', photoAlt: 'Espace photo personnelle', photoHint: 'Ajoutez-la dans public/images/ pour remplacer cet espace' },
     status: { eyebrow: 'Situation actuelle', message: 'À la recherche d’un stage de fin d’études ou d’un poste junior en intelligence artificielle.', availability: 'Disponibilité', availabilityValue: 'À convenir', location: 'Localisation', locationValue: 'Toulouse · Hybride ou à distance', focus: 'Domaines de spécialité', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Sélection de travaux', title: 'Projets récents',
@@ -116,6 +127,11 @@ export const ui: Record<Locale, UiCopy> = {
     ], closingEyebrow: 'Et toujours de nouvelles découvertes', closing: 'Entre les sports, les activités créatives, les projets et les nouvelles idées, chaque passion m’offre une façon différente d’apprendre et de m’épanouir.' },
     footer: { rights: 'Tous droits réservés.' },
   },
+
+//--------------------------------------------------------//
+//                       ENGLISH                          //
+//--------------------------------------------------------//
+
   en: {
     nav: { home: 'Home', projects: 'Projects', about: 'About me', language: 'Language', theme: 'Toggle light/dark theme' },
     buttons: { downloadCv: 'Download CV', contact: 'Contact me', viewProjects: 'View all projects', email: 'Send an email', copyEmail: 'Copy email', copied: 'Email copied', copyFailed: 'Could not copy. Select the address to copy it.', code: 'Source (GitHub)', demo: 'Demo / paper' },
