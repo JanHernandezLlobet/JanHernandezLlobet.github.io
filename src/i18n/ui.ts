@@ -24,7 +24,7 @@ export interface TimelineGroupCopy {
 export interface UiCopy {
   nav: { home: string; projects: string; about: string; language: string; theme: string };
   buttons: { downloadCv: string; contact: string; viewProjects: string; email: string; copyEmail: string; copied: string; copyFailed: string; code: string; demo: string };
-  hero: { eyebrow: string; title: string; description: string; hobbies: string; photoAlt: string; photoHint: string };
+  hero: { eyebrow: string; title: string; description: string; photoAlt: string; photoHint: string };
   status: { eyebrow: string; message: string; availability: string; availabilityValue: string; location: string; locationValue: string; focus: string; focusAreas: string[] };
   featured: { eyebrow: string; title: string; projects: ProjectCopy[] };
   tech: { eyebrow: string; title: string; categories: { name: string; technologies: string[] }[] };
@@ -44,7 +44,7 @@ export const ui: Record<Locale, UiCopy> = {
   es: {
     nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', language: 'Idioma', theme: 'Cambiar tema día/noche' },
     buttons: { downloadCv: 'Descargar CV', contact: 'Contactar', viewProjects: 'Ver todos los proyectos', email: 'Escribir un correo', copyEmail: 'Copiar email', copied: 'Email copiado', copyFailed: 'No se pudo copiar. Selecciona el email para copiarlo.', code: 'Código (GitHub)', demo: 'Demo / artículo' },
-    hero: { eyebrow: 'Un poco sobre mí', title: '¡Hola, soy Jan!', description: 'Esta página es una pequeña ventana a las cosas que me gustan y a cómo disfruto mi tiempo fuera de los proyectos.', hobbies: 'Descubre mis hobbies', photoAlt: 'Espacio reservado para una foto de Jan', photoHint: 'Guárdala en public/images/ y sustituye este espacio' },
+    hero: { eyebrow: 'Un poco sobre mí', title: '¡Hola, soy Jan!', description: 'Esta página es una pequeña ventana a las cosas que me gustan y a cómo disfruto mi tiempo fuera de los proyectos.', photoAlt: 'Espacio reservado para una foto de Jan', photoHint: 'Guárdala en public/images/ y sustituye este espacio' },
     status: { eyebrow: 'Estado actual', message: 'Buscando prácticas de fin de estudios (stage) y posiciones junior en inteligencia artificial.', availability: 'Disponibilidad', availabilityValue: 'A convenir', location: 'Ubicación', locationValue: 'Toulouse · Híbrido o remoto', focus: 'Áreas de enfoque', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Selección de trabajo', title: 'Proyectos destacados',
@@ -86,20 +86,20 @@ export const ui: Record<Locale, UiCopy> = {
     //---------------------[ ACCUEIL ]---------------------//
     nav: { home: 'Accueil', projects: 'Projets', about: 'À propos', language: 'Langue', theme: 'Changer de thème clair/sombre' },
     buttons: { downloadCv: 'Télécharger le CV', contact: 'Me contacter', viewProjects: 'Voir tous les projets', email: 'Envoyer un e-mail', copyEmail: 'Copier l’email', copied: 'Email copié', copyFailed: 'Copie impossible. Sélectionnez l’adresse pour la copier.', code: 'Code (GitHub)', demo: 'Démo / article' },
-    hero: { eyebrow: 'À propos de moi', title: 'Jan Hernandez Llobet', description: 'Bienvenu dans ma page personnelle. Je suis étudiant en master de mathématiques et informatique pour l’intelligence artificielle à l’université de Toulouse. Je suis à la recherche d’un stage de 6 mois pour pouvoir compléter mon année universitaire, dans le domaine du développement de l’IA.', hobbies: 'Découvrir mes loisirs', photoAlt: 'Espace photo personnelle', photoHint: 'Ajoutez-la dans public/images/ pour remplacer cet espace' },
-    status: { eyebrow: 'Situation actuelle', message: 'À la recherche d’un stage de fin d’études ou d’un poste junior en intelligence artificielle.', availability: 'Disponibilité', availabilityValue: 'À convenir', location: 'Localisation', locationValue: 'Toulouse · Hybride ou à distance', focus: 'Domaines de spécialité', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
+    hero: { eyebrow: 'À propos de moi', title: 'Jan Hernandez Llobet', description: 'Bienvenue sur ma page personnelle. Je suis étudiant en master de mathématiques et d’informatique pour l’intelligence artificielle à l’Université de Toulouse. Je recherche un stage de six mois dans le développement de l’IA afin de compléter mon année universitaire.', photoAlt: 'Espace photo personnelle', photoHint: 'Ajoutez-la dans public/images/ pour remplacer cet espace' },
+    status: { eyebrow: 'Situation actuelle', message: 'À la recherche d’un stage de fin d’études ou d’un poste junior en intelligence artificielle.', availability: 'Disponibilité', availabilityValue: 'À convenir', location: 'Localisation', locationValue: 'Toulouse de préférence · Europe', focus: 'Domaines de spécialité', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Sélection de travaux', title: 'Projets récents',
       projects: [
-        { title: 'GRASP-WM: Modèle pour prises robotiques fiables', description: 'Projet de dernière année de Master. Le projet se divise en plusieurs parties. D’abord la creation d’un état de l’art sur les méthodes et modèles de prises (grasp) d’objets par des bras robotiques. Ensuite une implémentation ainsi qu’une phase de test est prévue.', tags: ['GRASP', 'VLM', 'ROS', 'python'], repoUrl: 'https://github.com/MaximeSabbah/grasp_project', year: '2026' },
-        { title: 'Reconnaissance sonore de défaillances industrielles', description: 'Projet de recherche basé sur le concours DCASE. Idée principale: à partir de sons enregistrés sur les machines, détecter une défaillance. Le projet débute par un traitement des données sonores, puis par un traitement de ces données afin de détecter des anomailes.', tags: ['Embeddings', 'Traitement sonore', 'Séries temporelles', 'python'], repoUrl: 'https://github.com/JanHernandezLlobet/rag-docs', year: '2026' },
-        { title: 'Étude conjecture de Syracuse', description: 'Recherche personnelle sur la conjecture de syracuse / conjecture de Collatz. Ce problème, bien qu’il possède un énoncé reste non résolu à ce jour. Mon approche consiste en un emploie des probabilités pour déterminer des trajectoires infinies.', tags: ['Statistiques', 'Probabilités'], repoUrl: 'https://github.com/JanHernandezLlobet/graph-search', year: '2023' },
+        { title: 'GRASP-WM : modèle pour une préhension robotique fiable', description: 'Projet de fin de master consacré à la préhension robotique. Il comprend d’abord un état de l’art des méthodes et modèles de préhension d’objets par des bras robotisés, puis leur implémentation et une phase de tests.', tags: ['GRASP', 'VLM', 'ROS', 'Python'], repoUrl: 'https://github.com/MaximeSabbah/grasp_project', year: '2026' },
+        { title: 'Reconnaissance sonore de défaillances industrielles', description: 'Projet de recherche basé sur le défi DCASE : détecter les défaillances de machines à partir de leurs enregistrements sonores. Le travail comprend le prétraitement des données audio, puis la détection d’anomalies.', tags: ['Embeddings', 'Traitement sonore', 'Séries temporelles', 'Python'], repoUrl: 'https://github.com/JanHernandezLlobet/rag-docs', year: '2026' },
+        { title: 'Étude de la conjecture de Syracuse', description: 'Recherche personnelle sur la conjecture de Syracuse, également appelée conjecture de Collatz. Malgré son énoncé simple, ce problème reste non résolu. Mon approche s’appuie sur les probabilités pour étudier les trajectoires et explorer la possibilité de trajectoires infinies.', tags: ['Statistiques', 'Probabilités'], repoUrl: 'https://github.com/JanHernandezLlobet/graph-search', year: '2023' },
       ],
     },
-    tech: { eyebrow: 'Outils de travail', title: 'Stack technique', categories: [
-      { name: 'IA & Machine Learning', technologies: ['PyTorch', 'Hugging Face Transformers', 'Scikit-learn', 'LangChain'] },
-      { name: 'Langages', technologies: ['Python', 'C++', 'SQL', 'TypeScript'] },
-      { name: 'Outils & environnement', technologies: ['Git', 'Docker', 'Linux', 'GitHub Actions'] },
+    tech: { eyebrow: 'Compétences', title: 'Socle technique', categories: [
+      { name: 'IA & Machine Learning', technologies: ['PyTorch', 'Hugging Face Transformers', 'Scikit-learn', 'Tensorflow'] },
+      { name: 'Langages', technologies: ['Python', 'C++', 'C', 'SQL', 'HTML/CSS', 'ROQ', 'ARM', 'Java'] },
+      { name: 'Outils & environnement', technologies: ['Git', 'VS Code', 'Linux', 'Windows'] },
     ] },
     timeline: { eyebrow: 'Parcours', title: 'Formation et expérience', groups: [
       { title: 'Formation', entries: [
@@ -116,15 +116,15 @@ export const ui: Record<Locale, UiCopy> = {
     projectsPage: { title: 'Projets', description: 'Sélection de projets en intelligence artificielle et développement.' },
     about: { title: 'À propos', description: 'Découvrez un peu mieux Jan et ses loisirs.', hobbiesTitle: 'Mes loisirs', hobbies: [
       { title: 'Randonnée', 
-        description: 'J’aime me perdre en montagne et marcher dans des milieux naturels. Généralement, ma destination sont les Pyrénées où j’ai pu découvrir plein de paysages divers et variés. C’est moments représentent pour moi des moments de partage entre amis et m’aident à voir la simplicité de certaines choses.', imageUrl: '/images/cirque.jpg' },
+        description: 'J’aime me perdre en montagne et marcher en pleine nature. Ma destination est généralement les Pyrénées, où j’ai découvert des paysages variés. Ces moments de partage entre amis m’aident à apprécier la simplicité de certaines choses.', imageUrl: '/images/cirque.jpg' },
       { title: 'L’ultimate',
-        description: 'L’ultimate est un sport collectif qui encourage le fair-play et l’esprit d’équipe. Il s’agit d’un sport auto-arbitré, très inclusif ayant souvent des équipes mixtes. Je pratique ce sport au TUC (Toulouse Universitary Club) au sein de l’équipe BTR, depuis bentôt 3 ans. Ce sport a forgé ma mentalité d’équipe, ma communication et ma détermination', imageUrl: '/images/ultimate.jpg' },
+        description: 'L’ultimate est un sport collectif qui encourage le fair-play et l’esprit d’équipe. Auto-arbitré et inclusif, il se pratique souvent en équipes mixtes. Je le pratique au TUC (Toulouse Université Club), au sein de l’équipe BTR, depuis bientôt trois ans. Ce sport a renforcé mon esprit d’équipe, ma communication et ma détermination.', imageUrl: '/images/ultimate.jpg' },
       { title: 'Audiovisuel et drones', 
-        description: 'Le pilotage de drones est une activité qui me passion depuis petit. Bien que je l’ai laissée un peu de côté durant mon adolescence, je m’y intéresse particulièrement actuellement de façon (encore amateur). Le pilotage cinématographique d’environnements naturels, ou encore le filmage événementiel sont des pistes que j’explore.', imageUrl: '/images/drone.JPG' },
+        description: 'Le pilotage de drones me passionne depuis mon enfance. Je l’ai un peu délaissé pendant mon adolescence, mais je m’y intéresse de nouveau, même si ma pratique reste amateur. Le pilotage cinématographique en milieu naturel et la captation d’événements sont des pistes que j’explore.', imageUrl: '/images/drone.JPG' },
       { title: 'Jeux vidéo', 
-        description: 'Les jeux vidéos ont été depuis toujours été pour moi un univers alternatif plein de possibilités. Que ce soit en tant que joueur pour explorer des mondes différents ou des mécaniques capables de court-circuiter le cerveau, ou en tant que créateur/développeur, où dans ce cas il s’agit d’une toile vierge. Cette passion m’a permis d’améliorer ma communication dans d’autres langues (principalement l’anglais), mais à aussi permis à ma créativité d’atteindre son plein potentiel.', imageUrl: '/images/supermario.jpg' },
+        description: 'Depuis toujours, les jeux vidéo représentent pour moi un univers alternatif plein de possibilités. Comme joueur, j’aime explorer des mondes et découvrir des mécaniques surprenantes ; comme créateur ou développeur, je les vois comme une toile vierge. Cette passion m’a aidé à communiquer dans d’autres langues, principalement en anglais, et à développer ma créativité.', imageUrl: '/images/supermario.jpg' },
 
-    ], closingEyebrow: 'Et toujours de nouvelles découvertes', closing: 'Entre les sports, les activités créatives, les projets et les nouvelles idées, chaque passion m’offre une façon différente d’apprendre et de m’épanouir.' },
+    ], closingEyebrow: 'Et toujours de nouvelles découvertes', closing: 'Toutes ces activités m’offrent une façon différente d’apprendre et de m’épanouir.' },
     footer: { rights: 'Tous droits réservés.' },
   },
 
@@ -135,7 +135,7 @@ export const ui: Record<Locale, UiCopy> = {
   en: {
     nav: { home: 'Home', projects: 'Projects', about: 'About me', language: 'Language', theme: 'Toggle light/dark theme' },
     buttons: { downloadCv: 'Download CV', contact: 'Contact me', viewProjects: 'View all projects', email: 'Send an email', copyEmail: 'Copy email', copied: 'Email copied', copyFailed: 'Could not copy. Select the address to copy it.', code: 'Source (GitHub)', demo: 'Demo / paper' },
-    hero: { eyebrow: 'A little about me', title: 'Hi, I’m Jan!', description: 'This page is a small window into the things I enjoy and how I spend my time outside of projects.', hobbies: 'Discover my hobbies', photoAlt: 'Placeholder for a photo of Jan', photoHint: 'Add it to public/images/ to replace this placeholder' },
+    hero: { eyebrow: 'A little about me', title: 'Hi, I’m Jan!', description: 'This page is a small window into the things I enjoy and how I spend my time outside of projects.', photoAlt: 'Placeholder for a photo of Jan', photoHint: 'Add it to public/images/ to replace this placeholder' },
     status: { eyebrow: 'Current status', message: 'Looking for a final-year internship or a junior role in artificial intelligence.', availability: 'Availability', availabilityValue: 'Flexible', location: 'Location', locationValue: 'Toulouse · Hybrid or remote', focus: 'Focus areas', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Selected work', title: 'Featured projects',

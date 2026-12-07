@@ -17,10 +17,10 @@ interface Props {
 
 const {
   lang = getLangFromUrl(Astro.url),
-  // Sustituye estos dos valores por tus datos públicos antes de publicar.
+  // Datos de contacto públicos del sitio.
   email = 'janherllo2015@gmail.com',
   phone = '+33 7 81 67 95 97',
-  linkedinUrl = 'https://www.linkedin.com/in/tu-perfil/',
+  linkedinUrl = 'https://www.linkedin.com/in/jan-hernandez-llobet-61975b3b1/',
 } = Astro.props;
 const t = useTranslations(lang);
 
@@ -47,7 +47,6 @@ const { links = contactLinks } = Astro.props;
       </div>
     </div>
     <div class="contact-actions">
-      <a class="email-link" href={`mailto:${email}`}>{t.buttons.email}</a>
       <button class="copy-button" type="button" data-email={email} data-copy-label={t.buttons.copyEmail} data-copied={t.buttons.copied} data-copy-failed={t.buttons.copyFailed}>{t.buttons.copyEmail}</button>
       <span class="copy-status" role="status" aria-live="polite"></span>
     </div>
@@ -90,10 +89,10 @@ const { links = contactLinks } = Astro.props;
   h2 { margin: 0; color: var(--text-primary); font-size: clamp(1.35rem, 3vw, 1.8rem); }
   .contact-details { display: grid; justify-items: start; gap: .35rem; margin-top: .65rem; }
   .email-address, .phone-number { color: var(--text-secondary); font-size: .9rem; font-weight: 450; }
+  .email-address:hover, .phone-number:hover { text-decoration: none; }
   .phone-number span { color: var(--text-primary); font-weight: 600; }
   .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-  .email-link, .copy-button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem; padding: .55rem .85rem; border: 1px solid var(--accent-primary); border-radius: .5rem; background: transparent; color: var(--accent-primary); font: 600 .85rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-  .email-link { background: var(--accent-primary); color: var(--bg-primary); }
+  .copy-button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem; padding: .55rem .85rem; border: 1px solid var(--accent-primary); border-radius: .5rem; background: transparent; color: var(--accent-primary); font: 600 .85rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
   .copy-button:hover { background: var(--bg-secondary); }
   .copy-status { width: 100%; color: var(--accent-secondary); font-size: .8rem; }
   .social-links { grid-column: 1 / -1; display: flex; gap: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: .9rem; }
