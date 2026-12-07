@@ -22,9 +22,9 @@ export interface TimelineGroupCopy {
 }
 
 export interface UiCopy {
-  nav: { home: string; projects: string; about: string; language: string; theme: string };
+  nav: { home: string; projects: string; about: string; language: string; theme: string; comingSoon: string };
   buttons: { downloadCv: string; contact: string; viewProjects: string; email: string; copyEmail: string; copied: string; copyFailed: string; code: string; demo: string };
-  hero: { eyebrow: string; title: string; description: string; photoAlt: string; photoHint: string };
+  hero: { title: string; description: string; photoAlt: string; photoHint: string };
   status: { eyebrow: string; message: string; availability: string; availabilityValue: string; location: string; locationValue: string; focus: string; focusAreas: string[] };
   featured: { eyebrow: string; title: string; projects: ProjectCopy[] };
   tech: { eyebrow: string; title: string; categories: { name: string; technologies: string[] }[] };
@@ -42,9 +42,9 @@ export const ui: Record<Locale, UiCopy> = {
 //--------------------------------------------------------//
 
   es: {
-    nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', language: 'Idioma', theme: 'Cambiar tema día/noche' },
+    nav: { home: 'Inicio', projects: 'Proyectos', about: 'Sobre mí', language: 'Idioma', theme: 'Cambiar tema día/noche', comingSoon: 'Próximamente' },
     buttons: { downloadCv: 'Descargar CV', contact: 'Contactar', viewProjects: 'Ver todos los proyectos', email: 'Escribir un correo', copyEmail: 'Copiar email', copied: 'Email copiado', copyFailed: 'No se pudo copiar. Selecciona el email para copiarlo.', code: 'Código (GitHub)', demo: 'Demo / artículo' },
-    hero: { eyebrow: 'Un poco sobre mí', title: '¡Hola, soy Jan!', description: 'Esta página es una pequeña ventana a las cosas que me gustan y a cómo disfruto mi tiempo fuera de los proyectos.', photoAlt: 'Espacio reservado para una foto de Jan', photoHint: 'Guárdala en public/images/ y sustituye este espacio' },
+    hero: { title: '¡Hola, soy Jan!', description: 'Esta página es una pequeña ventana a las cosas que me gustan y a cómo disfruto mi tiempo fuera de los proyectos.', photoAlt: 'Espacio reservado para una foto de Jan', photoHint: 'Guárdala en public/images/ y sustituye este espacio' },
     status: { eyebrow: 'Estado actual', message: 'Buscando prácticas de fin de estudios (stage) y posiciones junior en inteligencia artificial.', availability: 'Disponibilidad', availabilityValue: 'A convenir', location: 'Ubicación', locationValue: 'Toulouse · Híbrido o remoto', focus: 'Áreas de enfoque', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Selección de trabajo', title: 'Proyectos destacados',
@@ -84,16 +84,16 @@ export const ui: Record<Locale, UiCopy> = {
 
   fr: {
     //---------------------[ ACCUEIL ]---------------------//
-    nav: { home: 'Accueil', projects: 'Projets', about: 'À propos', language: 'Langue', theme: 'Changer de thème clair/sombre' },
+    nav: { home: 'Accueil', projects: 'Projets', about: 'À propos', language: 'Langue', theme: 'Changer de thème clair/sombre', comingSoon: 'Prochainement' },
     buttons: { downloadCv: 'Télécharger le CV', contact: 'Me contacter', viewProjects: 'Voir tous les projets', email: 'Envoyer un e-mail', copyEmail: 'Copier l’email', copied: 'Email copié', copyFailed: 'Copie impossible. Sélectionnez l’adresse pour la copier.', code: 'Code (GitHub)', demo: 'Démo / article' },
-    hero: { eyebrow: 'À propos de moi', title: 'Jan Hernandez Llobet', description: 'Bienvenue sur ma page personnelle. Je suis étudiant en master de mathématiques et d’informatique pour l’intelligence artificielle à l’Université de Toulouse. Je recherche un stage de six mois dans le développement de l’IA afin de compléter mon année universitaire.', photoAlt: 'Espace photo personnelle', photoHint: 'Ajoutez-la dans public/images/ pour remplacer cet espace' },
+    hero: { title: 'Jan Hernandez Llobet', description: 'Bienvenue sur ma page personnelle. Moi c’est Jan, un étudiant en master de mathématiques et d’informatique pour l’intelligence artificielle à l’Université de Toulouse.', photoAlt: 'Espace photo personnelle', photoHint: 'Ajoutez-la dans public/images/ pour remplacer cet espace' },
     status: { eyebrow: 'Situation actuelle', message: 'À la recherche d’un stage de fin d’études ou d’un poste junior en intelligence artificielle.', availability: 'Disponibilité', availabilityValue: 'À convenir', location: 'Localisation', locationValue: 'Toulouse de préférence · Europe', focus: 'Domaines de spécialité', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Sélection de travaux', title: 'Projets récents',
       projects: [
         { title: 'GRASP-WM : modèle pour une préhension robotique fiable', description: 'Projet de fin de master consacré à la préhension robotique. Il comprend d’abord un état de l’art des méthodes et modèles de préhension d’objets par des bras robotisés, puis leur implémentation et une phase de tests.', tags: ['GRASP', 'VLM', 'ROS', 'Python'], repoUrl: 'https://github.com/MaximeSabbah/grasp_project', year: '2026' },
         { title: 'Reconnaissance sonore de défaillances industrielles', description: 'Projet de recherche basé sur le défi DCASE : détecter les défaillances de machines à partir de leurs enregistrements sonores. Le travail comprend le prétraitement des données audio, puis la détection d’anomalies.', tags: ['Embeddings', 'Traitement sonore', 'Séries temporelles', 'Python'], repoUrl: 'https://github.com/JanHernandezLlobet/rag-docs', year: '2026' },
-        { title: 'Étude de la conjecture de Syracuse', description: 'Recherche personnelle sur la conjecture de Syracuse, également appelée conjecture de Collatz. Malgré son énoncé simple, ce problème reste non résolu. Mon approche s’appuie sur les probabilités pour étudier les trajectoires et explorer la possibilité de trajectoires infinies.', tags: ['Statistiques', 'Probabilités'], repoUrl: 'https://github.com/JanHernandezLlobet/graph-search', year: '2023' },
+        { title: 'Étude de la conjecture de Syracuse', description: 'Recherches personnelles sur la conjecture de Syracuse, également appelée conjecture de Collatz. Malgré son énoncé simple, ce problème reste non résolu. Mon approche s’appuie sur les probabilités pour étudier les trajectoires et explorer la possibilité de trajectoires infinies.', tags: ['Statistiques', 'Probabilités'], repoUrl: 'https://github.com/JanHernandezLlobet/graph-search', year: '2023' },
       ],
     },
     tech: { eyebrow: 'Compétences', title: 'Socle technique', categories: [
@@ -133,9 +133,9 @@ export const ui: Record<Locale, UiCopy> = {
 //--------------------------------------------------------//
 
   en: {
-    nav: { home: 'Home', projects: 'Projects', about: 'About me', language: 'Language', theme: 'Toggle light/dark theme' },
+    nav: { home: 'Home', projects: 'Projects', about: 'About me', language: 'Language', theme: 'Toggle light/dark theme', comingSoon: 'Coming soon' },
     buttons: { downloadCv: 'Download CV', contact: 'Contact me', viewProjects: 'View all projects', email: 'Send an email', copyEmail: 'Copy email', copied: 'Email copied', copyFailed: 'Could not copy. Select the address to copy it.', code: 'Source (GitHub)', demo: 'Demo / paper' },
-    hero: { eyebrow: 'A little about me', title: 'Hi, I’m Jan!', description: 'This page is a small window into the things I enjoy and how I spend my time outside of projects.', photoAlt: 'Placeholder for a photo of Jan', photoHint: 'Add it to public/images/ to replace this placeholder' },
+    hero: { title: 'Hi, I’m Jan!', description: 'This page is a small window into the things I enjoy and how I spend my time outside of projects.', photoAlt: 'Placeholder for a photo of Jan', photoHint: 'Add it to public/images/ to replace this placeholder' },
     status: { eyebrow: 'Current status', message: 'Looking for a final-year internship or a junior role in artificial intelligence.', availability: 'Availability', availabilityValue: 'Flexible', location: 'Location', locationValue: 'Toulouse · Hybrid or remote', focus: 'Focus areas', focusAreas: ['Machine Learning', 'NLP', 'Computer Vision', 'LLMs'] },
     featured: {
       eyebrow: 'Selected work', title: 'Featured projects',

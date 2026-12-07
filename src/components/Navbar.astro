@@ -13,7 +13,8 @@ const navigation = [
   { label: t.nav.projects, path: '/proyectos/' },
   { label: t.nav.about, path: '/sobre-mi/' },
 ];
-const localeNames: Record<Locale, string> = { es: 'ES', fr: 'FR', en: 'EN' };
+const localeCodes: Record<Locale, string> = { es: 'ES', fr: 'FR', en: 'EN' };
+const localeNames: Record<Locale, string> = { es: 'Español', fr: 'Français', en: 'English' };
 ---
 
 <header>
@@ -24,9 +25,12 @@ const localeNames: Record<Locale, string> = { es: 'ES', fr: 'FR', en: 'EN' };
         <li><a href={getLocalizedPath(item.path, lang)} class={normalizedPath === item.path ? 'active' : ''}>{item.label}</a></li>
       ))}
       <li class="language-control" aria-label={t.nav.language}>
-        {locales.map((locale) => (
-          <a href={getLocalizedPath(Astro.url.pathname, locale)} lang={locale} aria-current={locale === lang ? 'page' : undefined} class={locale === lang ? 'selected-language' : ''}>{localeNames[locale]}</a>
+        {locales.map((locale) => locale === 'fr' ? (
+          <a href={getLocalizedPath(Astro.url.pathname, locale)} lang={locale} aria-current={locale === lang ? 'page' : undefined} class={locale === lang ? 'selected-language' : ''}>{localeCodes[locale]}</a>
+        ) : (
+          <button type="button" lang={locale} class="unavailable-language" data-coming-soon={t.nav.comingSoon} aria-label={`${localeNames[locale]} — ${t.nav.comingSoon}`} title={t.nav.comingSoon}>{localeCodes[locale]}</button>
         ))}
+        <span class="language-status" aria-live="polite" role="status"></span>
       </li>
       <li class="theme-control"><ThemeToggle lang={lang} /></li>
     </ul>
@@ -67,13 +71,25 @@ const localeNames: Record<Locale, string> = { es: 'ES', fr: 'FR', en: 'EN' };
     font-weight: 600;
   }
   .theme-control { display: flex; align-items: center; }
-  .language-control { display: flex; align-items: center; gap: .35rem; color: var(--text-secondary); font-size: .78rem; }
-  .language-control a { color: var(--text-secondary); }
+  .language-control { position: relative; display: flex; align-items: center; gap: .35rem; color: var(--text-secondary); font-size: .78rem; }
+  .language-control a, .language-control button { color: var(--text-secondary); }
   .language-control a.selected-language { color: var(--accent-primary); font-weight: 700; }
-  .language-control a + a::before { content: '|'; margin-right: .35rem; color: var(--border-color); font-weight: 400; }
+  .language-control a + a::before, .language-control a + button::before, .language-control button + button::before { content: '|'; margin-right: .35rem; color: var(--border-color); font-weight: 400; }
+  .language-control button { border: 0; padding: 0; background: transparent; font: inherit; text-decoration: line-through; cursor: pointer; }
+  .language-control a:focus-visible, .language-control button:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; border-radius: 2px; }
+  .language-status:not(:empty) { position: absolute; z-index: 2; top: calc(100% + .55rem); right: 0; width: max-content; padding: .4rem .65rem; color: var(--text-primary); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: .45rem; font-size: .75rem; box-shadow: 0 4px 14px rgb(0 0 0 / .1); }
   @media (max-width: 560px) {
     header { padding: 1rem; }
     nav { align-items: flex-start; gap: 1rem; }
     ul { flex-wrap: wrap; justify-content: flex-end; gap: .8rem; }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.unavailable-language').forEach((button) => {
+    button.addEventListener('click', () => {
+      const status = button.closest('.language-control')?.querySelector<HTMLElement>('.language-status');
+      if (status) status.textContent = button.dataset.comingSoon ?? '';
+    });
+  });
+</script>
